@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2e9">
+  <title>My Saathi — A little help, whenever you need</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/css/styles.css">
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#" aria-label="My Saathi home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span></span>
+        <span class="brand-name">my saathi<small>a little help, whenever you need</small></span>
+      </a>
+      <div class="mode-switch" aria-label="Demo role">
+        <button class="mode-button active" data-mode="senior">For me</button>
+        <button class="mode-button" data-mode="family">Family</button>
+      </div>
+      <nav class="navigation" id="navigation"></nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><span class="help-icon">✳</span><strong>Here for you</strong><p>Just say “help” or tap the big button.</p><button class="text-button" data-action="help">How can I use this? <span>→</span></button></div>
+        <div class="profile"><span class="avatar">A</span><span><strong id="profile-name">Amma</strong><small id="profile-role">Your personal space</small></span><button class="dots-button" aria-label="More options">···</button></div>
+      </div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="Open menu">☰</button>
+        <div class="breadcrumb"><span id="top-section">Your day</span><span class="breadcrumb-dot">·</span><span class="muted" id="top-subtitle">A calm start, at your own pace.</span></div>
+        <div class="top-actions">
+          <button class="icon-button global-mic" id="global-mic" aria-label="Talk to My Saathi" title="Talk to My Saathi"><svg class="microphone-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"></rect><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M8.5 21.5h7"></path></svg></button>
+          <label class="language-picker" for="interface-language"><span class="sr-only">Interface language</span><select id="interface-language" aria-label="Interface language"><option value="en-IN">English</option><option value="te-IN">తెలుగు</option><option value="hi-IN">हिंदी</option></select></label>
+          <span class="date-label" id="today-label"></span>
+          <button class="icon-button" aria-label="Notifications" data-action="notifications">♧<i class="notification-dot"></i></button>
+        </div>
+      </header>
+      <div class="page-container" id="page-container" aria-live="polite"></div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="modal-close" aria-label="Close">×</button>
+      <div id="modal-content"></div>
+    </section>
+  </div>
+</body>
+</html>

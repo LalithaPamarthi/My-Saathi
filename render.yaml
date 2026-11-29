@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: my-saathi
+    runtime: node
+    buildCommand: npm ci
+    startCommand: npm start
