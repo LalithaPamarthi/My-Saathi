@@ -1,78 +1,165 @@
-# My Saathi
+# My Saathi — A Little Help, Whenever You Need
 
-My Saathi is a mobile-first independent-living assistant demo with separate senior and Family dashboards. It is a dependency-free vanilla JavaScript application with local intent handling, browser voice APIs, and IndexedDB storage.
+**My Saathi** is a multilingual, voice-first independent living assistant designed to make everyday digital tasks simpler, more accessible, and more comfortable for senior citizens in India.
+
+Built with accessibility, simplicity, and independence in mind, My Saathi offers a friendly interface for reminders, everyday requests, and voice-based interactions in English, Telugu, and Hindi.
+
+---
+
+## About the Project
+
+Many older adults face difficulties navigating digital applications, remembering everyday tasks, and accessing technology independently. My Saathi explores how a simple, voice-enabled interface can make technology more approachable.
+
+The application features a dedicated senior interface and a family dashboard within a demo environment, combining voice interaction, local intent handling, reminders, and simulated everyday services.
 
 ## Features
 
-- Senior and Family dashboards, responsive styling, and English (India), Telugu, and Hindi language switching.
-- Browser speech recognition and speech synthesis where supported, with visible Idle, Listening, Processing, Speaking, and Error states.
-- A text request fallback and local intent handling for grocery, ride, reminder, message, and call flows.
-- Reminders, transaction history, receipts, privacy controls, and local demo data.
-- Clearly labeled simulated orders, rides, calls, and messages. No provider, contact, payment, AI, or other paid API is connected.
+- **Voice-first interaction** — Speak to the assistant using browser-based speech recognition where supported.
+- **Multilingual experience** — Interface and spoken responses support English (India), Telugu, and Hindi.
+- **Senior-friendly interface** — Responsive layouts, simplified navigation, and accessible interaction patterns.
+- **Everyday assistance** — Local intent handling for groceries, rides, reminders, messages, and calls.
+- **Reminders** — Create, manage, and acknowledge personal reminders.
+- **Transaction history** — View demo records and receipts for simulated activities.
+- **Family dashboard** — Switch between the senior and family demo views.
+- **Text input fallback** — Use text requests when voice recognition is unavailable.
+- **Privacy-conscious prototype** — Data is stored locally in the browser using IndexedDB.
 
-## Project structure
+## Demo Capabilities
+
+| Capability | Description |
+|---|---|
+| Grocery requests | Simulated grocery request workflows |
+| Ride assistance | Demo ride request interactions |
+| Reminders | Reminder management and acknowledgment |
+| Messages & calls | Simulated communication workflows |
+| Transactions | Demo transaction history and receipts |
+| Voice assistant | Browser speech recognition and speech synthesis |
+| Language switching | English, Telugu, and Hindi |
+
+> All service requests, payments, rides, calls, and messages are simulations. No real-world service provider is connected.
+
+## Tech Stack
+
+- **Frontend:** HTML5, CSS3, Vanilla JavaScript
+- **Storage:** IndexedDB
+- **Voice:** Web Speech API (browser-dependent)
+- **Server:** Node.js (local development server)
+- **Deployment:** Vercel
+
+## Project Structure
 
 ```text
-public/
-  assets/
-    images/
-    icons/
-  favicon.ico
-src/
-  js/
-    app.js
-    voice.js
-    translations.js
-    storage.js
-    reminders.js
-    transactions.js
-    utils.js
-  css/
-    styles.css
-  main.js
-server/
-  server.js
-index.html
-package.json
-README.md
-.gitignore
-render.yaml
+My-Saathi/
+├── public/
+│   └── assets/
+│       ├── images/
+│       └── icons/
+├── src/
+│   ├── js/
+│   │   ├── app.js
+│   │   ├── voice.js
+│   │   ├── translations.js
+│   │   ├── storage.js
+│   │   ├── reminders.js
+│   │   ├── transactions.js
+│   │   └── utils.js
+│   ├── css/
+│   │   └── styles.css
+│   └── main.js
+├── server/
+│   └── server.js
+├── index.html
+├── package.json
+├── package-lock.json
+└── README.md
 ```
 
-## Run locally
+## Getting Started
 
-Requirements: Node.js 18 or newer.
+### Prerequisites
 
-```sh
+- Node.js 18+
+- A modern browser (Chrome or Edge recommended)
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/LalithaPamarthi/My-Saathi.git
+cd My-Saathi
+```
+
+Install dependencies:
+
+```bash
 npm ci
+```
+
+Start the application:
+
+```bash
 npm start
 ```
 
-Open `http://localhost:4173`. The server binds to `0.0.0.0` and uses `PORT` when set. The app has no runtime npm dependencies or required secrets.
+Open your browser at:
 
-## Test the app
+```text
+http://localhost:4173
+```
 
-There is no separate automated test runner. For a local smoke test:
+No API keys or paid services are required to run the current prototype.
 
-1. Run `npm start` and confirm the page, styles, and dashboard load.
-2. Switch between the senior and Family views; change the language to English, Telugu, and Hindi.
-3. Submit a text request such as `I need 2 kg tomatoes` and confirm the local assistant shows a simulated order summary without completing it until confirmation.
-4. Open Reminders, acknowledge a reminder, then view transaction history and Sharing & privacy.
-5. In a supported browser, use the microphone button, grant permission when prompted, and verify that the recognized words appear in the assistant panel. The page uses the browser Web Speech API; speech recognition can depend on browser support, network access, and installed speech services. Permission/network/silence errors are shown, and typing remains available.
-6. Confirm that spoken replies use the selected language. Browser text-to-speech voices vary by device.
+## Voice Support
 
-Use Chrome or Edge over `localhost` or HTTPS for microphone access. Unsupported browsers are not represented as having understood speech.
+My Saathi uses browser-based speech recognition and speech synthesis.
 
-## Deploy publicly on Render
+Voice recognition availability and accuracy depend on the browser, operating system, language support, network connection, and microphone permissions.
 
-1. Push this project to a GitHub repository.
-2. In Render, choose **New → Blueprint**, connect the repository, and deploy. Render reads `render.yaml`. For a manually created Web Service, set **Build Command** to `npm ci` and **Start Command** to `npm start`.
-3. Open the public `onrender.com` service URL. Render provides HTTPS automatically; use that URL for microphone permission.
+For voice interaction, use Chrome or Edge over HTTPS or localhost and allow microphone access when prompted.
 
-No environment secrets or API keys are needed. Render supplies `PORT`; the server binds to `0.0.0.0`.
+Text input remains available as an alternative.
 
-## Prototype and privacy notes
+## Deployment
 
-- Data is stored in the browser's IndexedDB on that device. The Family role switch is a demonstration, not authentication or remote synchronization; do not enter sensitive personal, medical, or payment information.
-- Reminders run only while the page is open or active. Medication acknowledgments are self-reported; My Saathi does not give medical advice.
-- This project does not contact real grocery, ride, messaging, emergency, or payment services. All such actions are simulations and are labeled in the interface.
+The frontend can be deployed as a static web application using Vercel.
+
+### Vercel Configuration
+
+- Framework Preset: **Other**
+- Root Directory: **`./`**
+- Build Command: **Leave empty**
+- Output Directory: **Leave empty**
+
+Connect the GitHub repository to Vercel and deploy.
+
+The current prototype does not require API keys or paid backend services.
+
+## Privacy & Limitations
+
+- Data is stored locally in the browser using IndexedDB.
+- The Family dashboard is a demo role-switch, not a real authentication system or remote family synchronization.
+- Reminders are dependent on the application being open or active.
+- Reminder acknowledgment is self-reported.
+- Grocery, ride, call, message, and payment flows are simulated.
+- The application does not provide medical advice or emergency services.
+- Avoid entering sensitive personal, medical, or financial information.
+
+## Future Scope
+
+- Reliable multilingual speech recognition for Indian languages.
+- Secure family connectivity and remote synchronization.
+- Real-world grocery and mobility service integrations.
+- Improved offline voice assistance.
+- Emergency contact workflows.
+- Personalized accessibility settings.
+
+## Author
+
+**Lalitha Pamarthi**
+
+B.Tech — Artificial Intelligence & Machine Learning
+
+---
+
+*My Saathi — Technology that supports independence, one conversation at a time.*
