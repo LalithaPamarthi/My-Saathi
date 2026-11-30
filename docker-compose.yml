@@ -1,0 +1,10 @@
+
+services:
+  my-saathi:
+    build: .
+    container_name: my-saathi
+    ports:
+      - "8080:4173"
+    environment:
+      PORT: 4173
+    restart: unless-stopped
