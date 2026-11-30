@@ -3,6 +3,7 @@
 **My Saathi** is a multilingual, voice-first independent living assistant designed to make everyday digital tasks simpler, more accessible, and more comfortable for senior citizens in India.
 
 Built with accessibility, simplicity, and independence in mind, My Saathi offers a friendly interface for reminders, everyday requests, and voice-based interactions in English, Telugu, and Hindi.
+**[Live Demo](mysaathi-sigma.vercel.app) | [GitHub Repository](https://github.com/LalithaPamarthi/My-Saathi)**
 
 ---
 
@@ -104,11 +105,30 @@ npm start
 
 Open your browser at:
 
-```text
 http://localhost:4173
-```
 
 No API keys or paid services are required to run the current prototype.
+### Run with Docker
+
+Make sure Docker Desktop is running.
+
+Build and start the container:
+
+```bash
+docker compose up --build
+```
+
+Open the application at:
+
+http://localhost:8080
+
+To stop the container:
+
+```bash
+docker compose down
+```
+
+
 
 ## Voice Support
 
